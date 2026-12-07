@@ -31,8 +31,6 @@ public class EquipableCompass : IItem
     private bool _interacting;
     private Player player;
 
-    [SerializeField] Transform CompassObject;
-
     public bool Equipped { get => _equipped; set => _equipped = value; }
     public bool Interacting { get => _interacting; set => _interacting = value; }
     public void Equip(FirstPersonController controller)

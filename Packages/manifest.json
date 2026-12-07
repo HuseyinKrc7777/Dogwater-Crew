@@ -1,5 +1,7 @@
 {
   "dependencies": {
+    "com.adrenak.concentus-unity": "https://github.com/adrenak/concentus-unity.git?path=/Assets/Concentus-Unity",
+    "com.adrenak.unimic": "https://github.com/adrenak/unimic.git?path=/Assets/UniMic",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.cinemachine": "3.1.6",
     "com.unity.collab-proxy": "2.13.6",
@@ -18,12 +20,12 @@
     "com.unity.probuilder": "6.1.2",
     "com.unity.render-pipelines.high-definition": "17.3.0",
     "com.unity.render-pipelines.universal": "17.3.0",
-    "com.unity.sdk.linux-x86_64": "1.1.0",
+    "com.unity.sdk.linux-x86_64": "1.1.1",
     "com.unity.services.multiplayer": "2.3.1",
     "com.unity.services.vivox": "16.11.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.timeline": "1.8.13",
-    "com.unity.toolchain.linux-x86_64-linux": "1.1.0",
+    "com.unity.toolchain.linux-x86_64-linux": "1.1.1",
     "com.unity.ugui": "2.0.0",
     "com.unity.visualscripting": "1.9.12",
     "com.unity.xr.management": "4.7.0",
