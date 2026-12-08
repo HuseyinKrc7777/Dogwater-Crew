@@ -19,18 +19,17 @@ public class Cannon : MonoBehaviour, IHandInput
     [SerializeField] public float minPitch = -5f;     // Aşağı maksimum eğilme açısı
     [SerializeField] public float maxPitch = 15f;     // Yukarı maksimum kalkma açısı
     [SerializeField] public float manualRotationSpeed = 100f;
-
+    public Quaternion targetRotation = new();
+    [SerializeField] private GameObject ObjectToRotate;
     // Herkesin göreceği senkronize açı değerleri
-    
-
-    private Quaternion initialRotation;
+    public Quaternion initialRotation;
     private bool isInteracting = false;
     FirstPersonController PlayerController;
 
     void Awake()
     {
         // Topun sahnedeki ilk dönüş açısını baz alıyoruz
-        initialRotation = transform.localRotation;
+        initialRotation = ObjectToRotate.transform.localRotation;
     }
 
     public void OnInteract(Player player)
@@ -65,8 +64,9 @@ public class Cannon : MonoBehaviour, IHandInput
         else
             holdingRight = false;
         // Topun görüntüsünü yavaş ve pürüzsüz bir şekilde senkronize edilen açıya doğru çevir
-        Quaternion targetRotation = initialRotation * Quaternion.Euler(controller.cannonPitch.Value, controller.cannonYaw.Value, 0f);
-        transform.localRotation = Quaternion.Lerp(transform.localRotation, targetRotation, Time.deltaTime * 10f);
+        Quaternion targetRotation = initialRotation * Quaternion.Euler(controller.cannonPitchs[index], controller.cannonYaws[index], 0f);
+        
+        ObjectToRotate.transform.localRotation = Quaternion.Lerp(ObjectToRotate.transform.localRotation, targetRotation, Time.deltaTime * 10f);
 
         // YALNIZCA bu topla etkileşimde olan (tutunan) oyuncu Space'e basınca ateşleyebilir
         /*if (isInteracting && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)

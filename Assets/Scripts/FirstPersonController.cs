@@ -80,6 +80,7 @@ namespace DogWater
 #endif
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
+            
 
             if (IsOwner)
             {

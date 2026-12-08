@@ -6,8 +6,11 @@ using UnityEngine.InputSystem;
 public class CannonNetworkController : NetworkBehaviour
 {
     public List<Cannon> cannons = new();
-    public NetworkVariable<float> cannonYaw = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
-    public NetworkVariable<float> cannonPitch = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    public NetworkList<float> cannonYaws = new();
+    public NetworkList<float> cannonPitchs = new();
+
+    //public NetworkVariable<float> cannonYaw = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    //public NetworkVariable<float> cannonPitch = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     public override void OnNetworkSpawn()
     {
@@ -16,6 +19,12 @@ public class CannonNetworkController : NetworkBehaviour
         {
             cannon.index = cannons.IndexOf(cannon);
             cannon.controller = this;
+            if(IsServer)
+            {
+                cannonYaws.Add(0);
+                cannonPitchs.Add(0);
+
+            }
         }
     }
 
@@ -24,11 +33,16 @@ public class CannonNetworkController : NetworkBehaviour
     {
         // Açıları sınırlar içinde (eser miktarda) tutuyoruz
         Cannon cannon = cannons[index];
-        float newYaw = Mathf.Clamp(cannonYaw.Value + yawDelta, -cannon.maxYaw, cannon.maxYaw);
-        float newPitch = Mathf.Clamp(cannonPitch.Value + pitchDelta, cannon.minPitch, cannon.maxPitch);
+        float yaw = cannonYaws[index];
+        float pitch = cannonPitchs[index];
+
+
+        float newYaw = Mathf.Clamp(yaw + yawDelta, -cannon.maxYaw, cannon.maxYaw);
+        float newPitch = Mathf.Clamp(pitch + pitchDelta, cannon.minPitch, cannon.maxPitch);
         
-        cannonYaw.Value = newYaw;
-        cannonPitch.Value = newPitch;
+
+        cannonYaws[index] = newYaw;
+        cannonPitchs[index] = newPitch;
     }
 
    
