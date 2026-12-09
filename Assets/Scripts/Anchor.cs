@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -23,6 +24,7 @@ public class Anchor : MonoBehaviour, IInteractable, IHandInput
     public bool subscribedToDisconnects;
     public float lastLoggedRopeAmount = float.NaN;
     public float nextRopeLogTime;
+    [SerializeField] private Transform partThatSpins;
 
     public void OnButtonInput()
     {
@@ -106,9 +108,15 @@ public class Anchor : MonoBehaviour, IInteractable, IHandInput
 
         if (controller.holdingPlayerCount.Value == 0 && controller.isRopeFree.Value && controller.releasedRopeAmount.Value < maxRope)
         {
-            controller.releasedRopeAmount.Value = Mathf.Min(
-                maxRope,
-                controller.releasedRopeAmount.Value + Time.deltaTime * ropeDescentMultiplier);
+            float amount =  Mathf.Min(maxRope,controller.releasedRopeAmount.Value + Time.deltaTime * ropeDescentMultiplier);
+            controller.releasedRopeAmount.Value =amount;
         }
+    }
+
+    internal void rotateobj(float previousValue, float newValue)
+    {
+        Debug.LogError("aAAAAAAAAAAAAAAAA");
+        float value=(newValue-previousValue)*20;
+        partThatSpins.Rotate(0,value,0);
     }
 }

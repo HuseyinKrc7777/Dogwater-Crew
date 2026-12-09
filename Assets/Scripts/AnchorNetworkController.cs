@@ -67,6 +67,8 @@ public class AnchorNetworkController : NetworkBehaviour
 
         NetworkManager.OnClientDisconnectCallback += anchor.HandleClientDisconnect;
         anchor.subscribedToDisconnects = true;
+
+        releasedRopeAmount.OnValueChanged+=anchor.rotateobj;
     }
 
     public override void OnNetworkDespawn()
